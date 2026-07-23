@@ -22,3 +22,12 @@ backend.txt
 *.sqlite3
 backend/backend/data/
 backend/data/
+
+# Legacy frontends are retained locally for reference only. They are not part
+# of the published repository or the supported frontend entrypoint.
+/frontend/
+/scene/
+/frontend_stardew/
+
+# Local snapshot of a prior Fullview revision; the canonical copy is above it.
+/frontend_main/update/fullview_update/
