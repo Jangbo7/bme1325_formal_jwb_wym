@@ -1,7 +1,7 @@
 # Fullview 门诊多患者并发修复
 
 本次修改只涉及门诊后端与 Fullview 的同步边界。共享 Fullview 公共事件契约和
-`frontend/fullview/full_view/main.js` 未修改；前端仍只保留门诊地图可达性修复。
+`frontend_main/full_view/main.js` 未修改；前端仍只保留门诊地图可达性修复。
 
 ## 状态机
 

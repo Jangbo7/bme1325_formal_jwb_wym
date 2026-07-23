@@ -2,7 +2,7 @@
 
 > 审核基线：2026-06-18  
 > 后端来源：`backend/app/services/encounter_orchestration.py`、`backend/app/services/runtime_projection.py`、`backend/app/services/disposition.py`  
-> 前端来源：`frontend/fullview/full_view/event-rules/outpatient.json`、`map-config.json`  
+> 前端来源：`frontend_main/full_view/event-rules/outpatient.json`、`map-config.json`
 > 目的：给后续前端 rule / 房间映射层提供当前实现下的对齐基线，便于人工审核。
 
 ## 1. 对齐前提

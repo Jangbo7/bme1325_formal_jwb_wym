@@ -7,7 +7,7 @@ This project is a hospital outpatient simulation system with a FastAPI backend a
 
 ![Outpatient end-to-end workflow](docs/img/outpatient-end-to-end-workflow.png)
 
-For the Chinese collaboration handoff and showcase-dashboard explanation, start with [docs/门诊系统总览与前端展示接口说明.md](docs/门诊系统总览与前端展示接口说明.md). That document explains the outpatient chain, backend truth layers, and why a richer showcase GUI should evolve from `department-runtime-debug` rather than the single-patient `scene/` page.
+For the Chinese collaboration handoff and showcase-dashboard explanation, start with [docs/门诊系统总览与前端展示接口说明.md](docs/门诊系统总览与前端展示接口说明.md). That document explains the outpatient chain, backend truth layers, and the supported Fullview entrypoint at `frontend_main/full_view/`.
 
 ## Visit State Transition Diagram
 
@@ -135,8 +135,8 @@ Current backend baseline:
 - EventBus handles post-commit side effects, audit, and downstream synchronization.
 - Active business agents include `triage`, `internal_medicine`, `surgery`, `icu_doctor`, `patient_agent`, and `test_simulator`.
 - `hospital_supervisor` powers the mixed runtime used by `runtime-console`, `hospital-runtime-debug`, and `department-runtime-debug`.
-- `scene/` remains the single-patient interaction frontend, while `department-runtime-debug` is the best current base for a richer showcase dashboard.
-- `frontend/fullview/` and `fullview-sync-monitor` cover hospital-wide movement and visualization sync.
+- `frontend_main/full_view/` is the supported hospital-wide visualization frontend, while `department-runtime-debug` remains the backend-owned runtime debug surface.
+- `frontend_main/full_view/` and `fullview-sync-monitor` cover hospital-wide movement and visualization sync.
 
 ## Structure
 - `backend/app/api/`: API routes
@@ -166,10 +166,9 @@ Current backend baseline:
 - `backend/app/services/scene_snapshot_service.py`: scene and runtime snapshot builder
 - `backend/app/services/fullview_sync.py`: downstream movement and discharge sync helpers
 - `backend/app/integrations/openemr/`: OpenEMR adapter layer
-- `scene/`: browser scene and interaction modules
-- `frontend/fullview/`: upstream frontend imported as a subtree
+- `frontend_main/full_view/`: supported Fullview browser application and local mock server
 - `docs/门诊系统总览与前端展示接口说明.md`: Chinese overview for collaboration and showcase GUI design
-- `docs/FRONTEND_SUBTREE_MAINTENANCE.md`: subtree sync and ownership guide
+- `docs/FRONTEND_SUBTREE_MAINTENANCE.md`: Fullview ownership and local-maintenance guide
 - `docs/AGENT_DEVELOPMENT_README.md`: how collaborators should add a new agent
 
 ## Backend Startup
@@ -216,12 +215,12 @@ Notes:
 - `doctor-agent-debug` is the unified doctor-facing debug entrypoint.
 - `internal-medicine-agent-debug` is kept as a compatibility alias backed by the unified doctor debug controller.
 - The unified doctor debug stack already covers both `internal_medicine` and `surgery`.
-- If you are designing a polished evaluator-facing GUI, use `department-runtime-debug` as the conceptual base rather than the single-patient `scene/` flow.
+- If you are designing a polished evaluator-facing GUI, use `frontend_main/full_view/` for the browser experience and `department-runtime-debug` for backend runtime inspection.
 
 ## Frontend Startup
 ```powershell
-cd scene
-python -m http.server 8000
+cd frontend_main/full_view
+python dev-server.py 8000
 ```
 
 Frontend URL:
